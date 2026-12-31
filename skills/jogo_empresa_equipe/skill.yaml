@@ -1,0 +1,5 @@
+name: "jogo_empresa_equipe"
+title: "Seu Jogo Empresa — Equipe Corporativa do usuário dentro do Seu Jogo"
+description: "Prédio corporativo particular do usuário dentro do jogo Seu Jogo (seu-jogo.com.br/jogo): equipe de funcionários NPC simulados, cada um especialista de um negócio (Mel/capivara recepção, Luna/arara Web Builder, Nina/boto Sua Plataforma, Theo/seu-jogo Seu Jogo, Cora/tucano Séries, Muse/onça coordenação), com rotina diária por horário, falas contextuais a partir das skills mente_magna_* e regras honestas de simulação. Trabalho real é designado pelo usuário via Muse no chat."
+category: "Work and knowledge"
+include_in_prompt: true

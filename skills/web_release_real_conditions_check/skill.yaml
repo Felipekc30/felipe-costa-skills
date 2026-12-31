@@ -1,0 +1,5 @@
+name: web_release_real_conditions_check
+title: Web Release Real Conditions Check
+description: Verify a web app, panel, game or shared preview link before calling it ready, against the user reference and approved design, under weak phone, unstable network, stale cache and real volume, along the full user and conversion path, with first visit, split surfaces, voice and avatar, an AI companion persona and its chat, a second advertising origin, plan promises and the live deployment proven.
+category: Work and knowledge
+include_in_prompt: true

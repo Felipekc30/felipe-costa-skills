@@ -1,0 +1,5 @@
+name: non_custodial_web_wallet
+title: Non Custodial Web Wallet
+description: Build and verify a non custodial crypto wallet in a web app, with the displayed wallet bound to the signer, storage that never overwrites another wallet, a verified backup before deposit and a small real transfer proven on the network. Use when the user wants to hold, receive, transfer or convert crypto directly from their own site.
+category: Finance
+include_in_prompt: true

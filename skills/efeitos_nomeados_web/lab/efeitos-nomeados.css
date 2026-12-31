@@ -1,0 +1,295 @@
+/* Efeitos nomeados (skill efeitos_nomeados_web, 2026-12-30)
+   Camada visual da prévia/site do cliente. Celular fraco reduz
+   qualidade (menos partículas/rastro, sem blur pesado), nunca desliga. */
+.fx-sec{margin:18px 0;padding:18px;border-radius:22px;background:var(--pv-card,#fff);
+  border:1px solid var(--pv-line,rgba(0,0,0,.08));overflow:hidden}
+.fx-sec h3{font-size:19px;font-weight:800;margin:0 0 4px}
+.fx-sec p{font-size:14px;opacity:.82;margin:0 0 14px}
+.fx-stage{position:relative;border-radius:18px;overflow:hidden;min-height:250px;
+  background:#101418;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fx-stage img{display:block;width:100%;height:100%;object-fit:cover}
+.fx-hint{position:absolute;left:12px;bottom:12px;z-index:6;background:rgba(0,0,0,.62);
+  color:#fff;font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:999px;
+  pointer-events:none;backdrop-filter:blur(4px)}
+.fx-tag{position:absolute;top:12px;z-index:6;background:rgba(0,0,0,.62);color:#fff;
+  font-size:12px;font-weight:800;letter-spacing:.06em;padding:6px 10px;border-radius:999px;pointer-events:none}
+/* 1 Antes e depois no topo */
+.fx-ad .fx-ad-antes{position:absolute;inset:0;filter:grayscale(.9) sepia(.35) brightness(.82)}
+.fx-ad .fx-ad-depois{position:absolute;inset:0;clip-path:inset(0 0 0 var(--fx-x,50%))}
+.fx-ad .fx-ad-linha{position:absolute;top:0;bottom:0;left:var(--fx-x,50%);width:3px;
+  background:#fff;transform:translateX(-50%);z-index:5;box-shadow:0 0 14px rgba(0,0,0,.5)}
+.fx-ad .fx-ad-linha::after{content:"◂ ▸";position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);background:#fff;color:#111;font-size:13px;font-weight:900;
+  padding:8px 10px;border-radius:999px;white-space:nowrap}
+.fx-ad .fx-tag--a{left:12px}.fx-ad .fx-tag--d{right:12px}
+/* 2 Scroll que enche */
+.fx-enche{background:linear-gradient(180deg,#1b2430,#0d1117)}
+.fx-enche .fx-enche-foto{position:absolute;inset:0;opacity:.34}
+.fx-enche .fx-enche-liquido{position:absolute;left:0;right:0;bottom:0;height:0%;
+  background:linear-gradient(180deg,var(--fx-cor2,#ffb03d),var(--fx-cor,#ff7847));
+  transition:height .12s linear}
+.fx-enche .fx-enche-liquido::before{content:"";position:absolute;left:-10%;right:-10%;top:-13px;height:26px;
+  background:radial-gradient(ellipse 60px 14px at 20% 50%,var(--fx-cor2,#ffb03d) 60%,transparent 61%),
+             radial-gradient(ellipse 80px 16px at 55% 50%,var(--fx-cor2,#ffb03d) 60%,transparent 61%),
+             radial-gradient(ellipse 60px 14px at 85% 50%,var(--fx-cor2,#ffb03d) 60%,transparent 61%);
+  animation:fx-onda 2.6s ease-in-out infinite alternate}
+@keyframes fx-onda{from{transform:translateX(-1.5%)}to{transform:translateX(1.5%)}}
+.fx-enche .fx-enche-pct{position:absolute;inset:0;display:grid;place-items:center;z-index:5;
+  color:#fff;font-size:54px;font-weight:900;text-shadow:0 3px 18px rgba(0,0,0,.55);pointer-events:none}
+/* 3 Modo lanterna */
+.fx-lanterna .fx-lant-foto{position:absolute;inset:0}
+.fx-lanterna .fx-lant-escuro{position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:radial-gradient(circle 150px at var(--fx-mx,50%) var(--fx-my,50%),
+    transparent 0 42%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.94) 100%)}
+/* 4 Vista explodida */
+.fx-explodida{background:radial-gradient(120% 120% at 50% 0%,#26303c,#0d1117)}
+.fx-explodida .fx-camada{position:absolute;left:50%;width:min(72%,330px);aspect-ratio:16/10;
+  border-radius:16px;overflow:hidden;box-shadow:0 24px 44px rgba(0,0,0,.5);
+  transform:translate(-50%,0);will-change:transform}
+.fx-explodida .fx-camada span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.62);
+  color:#fff;font-size:12px;font-weight:800;padding:5px 9px;border-radius:999px}
+/* 5 Rastro de fotos */
+.fx-rastro{background:linear-gradient(160deg,#20262e,#0d1117)}
+.fx-rastro .fx-rastro-base{position:absolute;inset:0;opacity:.28}
+.fx-rastro .fx-rastro-foto{position:absolute;width:104px;aspect-ratio:4/5;object-fit:cover;
+  border-radius:12px;border:3px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.45);
+  transform:translate(-50%,-50%) rotate(var(--fx-r,0deg)) scale(.6);opacity:0;pointer-events:none;
+  animation:fx-rastro 1.15s ease-out forwards}
+@keyframes fx-rastro{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--fx-r)) scale(.6)}
+  18%{opacity:1;transform:translate(-50%,-54%) rotate(var(--fx-r)) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-78%) rotate(var(--fx-r)) scale(.94)}}
+/* 6 Paralaxe 3D */
+.fx-paralaxe{background:radial-gradient(120% 120% at 50% 0%,#26303c,#0d1117);perspective:900px}
+.fx-paralaxe .fx-p3d-card{position:absolute;inset:26px 8%;border-radius:20px;overflow:hidden;
+  transform-style:preserve-3d;will-change:transform;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.fx-paralaxe .fx-p3d-card img{position:absolute;inset:-6%;width:112%;height:112%}
+.fx-paralaxe .fx-p3d-frente{position:absolute;left:50%;bottom:-4%;width:46%;aspect-ratio:1;
+  object-fit:cover;border-radius:50%;border:5px solid #fff;transform:translateX(-50%) translateZ(70px);
+  box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.fx-paralaxe .fx-p3d-nome{position:absolute;left:0;right:0;top:12px;text-align:center;color:#fff;
+  font-weight:900;font-size:22px;text-shadow:0 2px 14px rgba(0,0,0,.6);transform:translateZ(46px)}
+/* 7 Distorção líquida */
+.fx-liquida img{position:absolute;inset:0}
+.fx-liquida.fx-ondulando img{filter:url(#fx-liquido-filtro)}
+/* 8 Botão venom */
+.fx-venom{background:radial-gradient(120% 130% at 50% 0%,#1d2b22,#0b100d);display:grid;place-items:center}
+.fx-venom .fx-venom-btn{position:relative;z-index:3;border:0;cursor:pointer;background:var(--fx-cor,#17a34a);
+  color:#fff;font-weight:900;font-size:17px;padding:16px 30px;border-radius:999px;
+  box-shadow:0 16px 34px rgba(0,0,0,.45)}
+.fx-venom .fx-gosma{position:absolute;z-index:2;width:74px;height:74px;border-radius:50%;
+  background:var(--fx-cor,#17a34a);transform:translate(-50%,-50%);pointer-events:none;opacity:.92}
+/* 9 Vidro estilhaçado */
+.fx-vidro .fx-vidro-atras{position:absolute;inset:0}
+.fx-vidro .fx-caco{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.9,.3,1),opacity .8s}
+.fx-vidro .fx-caco img{position:absolute;inset:0}
+.fx-vidro.fx-quebrado .fx-caco{opacity:0}
+/* 10 Retrato de partículas */
+.fx-particulas{background:#0b0e13}
+.fx-particulas canvas{position:absolute;inset:0;width:100%;height:100%}
+/* Micro-UX dos vídeos (vale em todo nível) */
+.pv-item,.pv-dest,.pv-post{transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .35s}
+.fx-revelar{opacity:0;transform:translateY(16px);
+  clip-path:inset(0 100% 0 0);transition:opacity .5s ease,transform .5s ease,clip-path .65s ease}
+.fx-revelar.fx-visto{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+button,a.pv-cta,a.pv-buy,.pv-submit{transition:transform .12s ease,filter .12s ease}
+body:not([data-fx-pagina='agente']) button:active,a.pv-cta:active,a.pv-buy:active,.pv-submit:active{transform:scale(.965)}
+.fx-pulso{animation:fx-pulso .45s ease}
+@keyframes fx-pulso{0%{transform:scale(1)}35%{transform:scale(1.07)}100%{transform:scale(1)}}
+.fx-progresso{position:sticky;top:0;z-index:40;height:4px;border-radius:99px;
+  background:linear-gradient(90deg,var(--fx-cor,#17a34a),var(--fx-cor2,#ffb03d));
+  width:0%;pointer-events:none}
+.pv-head{transition:padding .25s ease,box-shadow .25s ease}
+.pv-head.fx-encolhido{box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.pv-head.fx-encolhido .pv-brand strong{font-size:15px}
+.pv-brand strong{transition:font-size .25s ease}
+.fx-campo-erro{outline:2px solid #dc2626!important;outline-offset:1px}
+.fx-campo-msg{color:#dc2626;font-size:13px;font-weight:700;margin-top:5px}
+@media (prefers-reduced-motion:reduce){
+  .fx-enche .fx-enche-liquido::before{animation:none}
+  .fx-revelar{opacity:1;transform:none;clip-path:none;transition:none}
+}
+body.fx-fraco .fx-hint{backdrop-filter:none}
+body.fx-fraco .fx-stage{min-height:220px}
+
+/* ===== leva 2 (2026-12-30): bibliotecas + 10 efeitos sem cara de IA ===== */
+/* revelar texto por palavra (GSAP text reveal sem biblioteca) */
+.fx-palavra{display:inline-block;opacity:0;transform:translateY(.55em) rotate(2deg);
+  animation:fx-palavra .6s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes fx-palavra{to{opacity:1;transform:none}}
+/* esqueleto enquanto a foto carrega */
+.fx-skeleton{background:linear-gradient(100deg,#e5e7eb 40%,#f3f4f6 50%,#e5e7eb 60%);
+  background-size:200% 100%;animation:fx-skeleton 1.2s linear infinite;min-height:90px}
+@keyframes fx-skeleton{to{background-position:-200% 0}}
+/* kit de componentes (OriginKit/DaisyUI em CSS puro, tema por --fx-cor) */
+.fx-btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;
+  background:var(--fx-cor,#17a34a);color:#fff;font-weight:800;font-size:15px;
+  padding:13px 22px;border-radius:999px;box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.fx-badge{display:inline-block;background:var(--fx-cor2,#f5c542);color:#111;
+  font-size:12px;font-weight:900;letter-spacing:.05em;padding:5px 10px;border-radius:999px}
+.fx-card{background:var(--pv-card,#fff);border:1px solid var(--pv-line,rgba(0,0,0,.08));
+  border-radius:18px;padding:16px;box-shadow:0 14px 34px rgba(0,0,0,.10)}
+/* cursor líquido */
+.fx-cursor-liquido .fx-cl-base{position:absolute;inset:0;filter:grayscale(.85) brightness(.8)}
+.fx-cursor-liquido .fx-cl-atras{position:absolute;inset:0;
+  clip-path:circle(var(--fx-raio,96px) at var(--fx-mx,50%) var(--fx-my,50%))}
+/* carrossel cilindro */
+.fx-cilindro{background:radial-gradient(120% 120% at 50% 0%,#26303c,#0d1117);
+  --fx-cil-r:190px}
+.fx-cil-cena{position:absolute;inset:0;display:grid;place-items:center;perspective:950px}
+.fx-cil-anel{position:relative;width:150px;height:190px;transform-style:preserve-3d;
+  will-change:transform}
+.fx-cil-painel{position:absolute;inset:0;border-radius:16px;overflow:hidden;
+  border:3px solid rgba(255,255,255,.85);box-shadow:0 20px 40px rgba(0,0,0,.5);
+  backface-visibility:hidden}
+body.fx-fraco .fx-cilindro{--fx-cil-r:150px}
+/* giro 3D do produto */
+.fx-giro3d{background:radial-gradient(120% 120% at 50% 0%,#26303c,#0d1117);
+  perspective:950px;display:grid;place-items:center}
+.fx-giro-card{position:relative;width:min(62%,270px);aspect-ratio:4/5;
+  transform-style:preserve-3d;will-change:transform}
+.fx-giro-frente,.fx-giro-verso{position:absolute;inset:0;border-radius:20px;
+  overflow:hidden;backface-visibility:hidden;box-shadow:0 28px 54px rgba(0,0,0,.55)}
+.fx-giro-verso{transform:rotateY(180deg)}
+.fx-giro-verso span{position:absolute;left:0;right:0;bottom:14px;text-align:center;
+  color:#fff;font-weight:900;font-size:20px;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+/* objeto com inércia */
+.fx-inercia{background:radial-gradient(120% 130% at 50% 0%,#1d2b22,#0b100d)}
+.fx-inercia-card{position:absolute;left:50%;top:50%;width:min(58%,240px);aspect-ratio:4/5;
+  border-radius:20px;overflow:hidden;box-shadow:0 28px 54px rgba(0,0,0,.55);
+  transform:translate(-50%,-50%);will-change:transform;touch-action:none}
+.fx-inercia-card span{position:absolute;left:0;right:0;bottom:12px;text-align:center;
+  color:#fff;font-weight:900;font-size:17px;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+/* túnel hiperspaço */
+.fx-tunel{background:#05070c;perspective:520px}
+.fx-tunel-anel{position:absolute;inset:12% 16%;border-radius:22px;overflow:hidden;
+  border:2px solid rgba(255,255,255,.35);opacity:0;
+  animation:fx-tunel 6s linear infinite;will-change:transform,opacity}
+@keyframes fx-tunel{0%{transform:translateZ(-720px) rotate(-4deg);opacity:0}
+  18%{opacity:.95}82%{opacity:.95}
+  100%{transform:translateZ(320px) rotate(4deg);opacity:0}}
+.fx-tunel-parado .fx-tunel-anel{animation:none;opacity:.9;transform:none}
+/* scroll gênio */
+.fx-genio{background:#0d1117}
+.fx-genio img{position:absolute;inset:0;will-change:transform;transform-origin:50% 100%}
+/* revelar clip-path */
+.fx-clip .fx-clip-base{position:absolute;inset:0;filter:grayscale(.7) brightness(.85)}
+.fx-clip .fx-clip-topo{position:absolute;inset:0;
+  clip-path:circle(0px at var(--fx-mx,50%) var(--fx-my,50%));
+  transition:clip-path .85s cubic-bezier(.2,.9,.3,1)}
+.fx-clip.fx-clip-aberto .fx-clip-topo{
+  clip-path:circle(150% at var(--fx-mx,50%) var(--fx-my,50%))}
+/* fundo de partículas */
+.fx-fundo-particulas{background:radial-gradient(120% 130% at 50% 0%,#17202b,#070a10)}
+.fx-fundo-particulas canvas{position:absolute;inset:0;width:100%;height:100%}
+.fx-fp-nome{position:absolute;inset:0;display:grid;place-items:center;color:#fff;
+  font-weight:900;font-size:26px;text-align:center;padding:20px;pointer-events:none;
+  text-shadow:0 3px 20px rgba(0,0,0,.7)}
+@media (prefers-reduced-motion:reduce){
+  .fx-palavra{opacity:1;transform:none;animation:none}
+  .fx-skeleton{animation:none}
+  .fx-tunel-anel{animation:none;opacity:.9}
+}
+
+/* ===== modo página: home + agente lookbook (data-fx-pagina) ===== */
+body[data-fx-pagina] .fx-progresso{position:fixed;top:0;left:0;z-index:90}
+body[data-fx-pagina] [data-fx-header]{transition:box-shadow .25s ease,padding .25s ease}
+body[data-fx-pagina="home"] header.fx-encolhido{box-shadow:0 10px 28px rgba(0,0,0,.35)}
+body[data-fx-pagina="home"] header.fx-encolhido .header-in{height:52px}
+body[data-fx-pagina="home"] .header-in{transition:height .25s ease}
+body[data-fx-pagina="agente"] #agente header.fx-encolhido{padding-top:10px;padding-bottom:10px;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+/* resposta tátil só na tela do agente/editor/barra — nunca no site gerado */
+body[data-fx-pagina="agente"] #agente button,body[data-fx-pagina="agente"] #barra button,
+body[data-fx-pagina="agente"] #editor button,body[data-fx-pagina="agente"] #antes-depois button,
+body[data-fx-pagina="agente"] .foto-btn{transition:transform .12s ease,filter .12s ease}
+body[data-fx-pagina="agente"] #agente button:active,body[data-fx-pagina="agente"] #barra button:active,
+body[data-fx-pagina="agente"] #editor button:active,body[data-fx-pagina="agente"] #antes-depois button:active,
+body[data-fx-pagina="agente"] .foto-btn:active{transform:scale(.965)}
+/* esqueleto atrás da foto do cliente enquanto carrega/processa */
+body[data-fx-pagina="agente"] .foto-tira img,body[data-fx-pagina="agente"] #antes-depois figure img{
+  background:linear-gradient(100deg,#e5e7eb 40%,#f3f4f6 50%,#e5e7eb 60%);
+  background-size:200% 100%;animation:fx-skeleton 1.2s linear infinite}
+/* stage-assinatura da home (seção crie sua loja) */
+.fx-home-stage{max-width:880px;margin:22px auto 6px}
+.fx-home-stage .fx-stage{min-height:280px}
+body.fx-fraco .fx-home-stage .fx-stage{min-height:230px}
+@media (prefers-reduced-motion:reduce){
+  body[data-fx-pagina] .fx-progresso{display:none}
+}
+/* botões dos nichos: mesmo lugar/texto/função, área de toque confortável (Fitts) */
+.pv-cta,.pv-buy,.pv-submit,.pv-chip-btn,.pv-voltar{min-height:44px}
+.pv-qty button{min-width:40px;min-height:40px}
+body[data-fx-pagina="app"] header.fx-encolhido{box-shadow:0 8px 22px rgba(0,0,0,.18)}
+/* ===== leva 3 (2026-12-31): 10 transições pelo nome ===== */
+.fx-borda{position:relative;overflow:hidden;border-radius:18px}
+.fx-borda img{width:100%;height:100%;object-fit:cover;display:block}
+.fx-borda-luz{position:absolute;inset:0;border-radius:18px;pointer-events:none;opacity:0;
+  box-shadow:inset 0 0 0 3px var(--fx-cor2,#f5c542),inset 0 0 34px 6px var(--fx-cor,#17a34a)}
+.fx-borda-on .fx-borda-luz{opacity:1;animation:fx-borda-gira 1.2s ease-in-out 2}
+@keyframes fx-borda-gira{0%,100%{filter:hue-rotate(0)}50%{filter:hue-rotate(70deg)}}
+.fx-curva{position:relative}
+.fx-curva-foto{width:62%;border-radius:16px;display:block}
+.fx-curva-btn{margin-top:12px;min-height:44px;padding:0 22px;border:0;border-radius:999px;
+  background:var(--fx-cor,#17a34a);color:#fff;font-weight:700;cursor:pointer}
+.fx-curva-cesta{position:absolute;top:10px;right:12px;font-size:26px}
+.fx-curva-cesta b{font-size:13px;background:#e11d48;color:#fff;border-radius:999px;padding:1px 7px;vertical-align:top}
+.fx-curva-voo{position:fixed;width:52px;height:52px;object-fit:cover;border-radius:12px;z-index:9999;pointer-events:none}
+.fx-squash{display:grid;place-items:center;gap:14px;padding:34px 0}
+.fx-squash-toggle{width:132px;height:72px;border:0;border-radius:999px;background:#65d10f;cursor:pointer;position:relative;transition:background .3s}
+.fx-squash-toggle span{position:absolute;top:6px;left:66px;width:60px;height:60px;border-radius:50%;background:#fff;
+  transition:left .45s cubic-bezier(.34,1.8,.4,1),transform .45s cubic-bezier(.34,1.8,.4,1)}
+.fx-squash-toggle.off{background:#cbd5e1}
+.fx-squash-toggle.off span{left:6px}
+.fx-squash-toggle:active span{transform:scaleX(1.35) scaleY(.82)}
+.fx-morph{display:grid;place-items:center;gap:14px;padding:34px 0}
+.fx-morph-btn{min-height:56px;padding:0 34px;border:0;border-radius:999px;background:#f97316;color:#fff;
+  font-size:22px;font-weight:800;cursor:pointer;overflow:hidden}
+.fx-morph-btn span{display:inline-block;animation:fx-morph-in .45s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes fx-morph-in{from{transform:translateY(110%);opacity:0;filter:blur(4px)}to{transform:none;opacity:1;filter:none}}
+.fx-cascata{display:grid;gap:10px;justify-items:start;padding:18px}
+.fx-cascata-abrir,.fx-cascata-itens button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #d7dee6;
+  background:#fff;font-weight:700;cursor:pointer}
+.fx-cascata-itens{display:grid;gap:8px}
+.fx-cascata-itens button{opacity:0;transform:translateY(14px) scale(.96);pointer-events:none;
+  transition:opacity .35s ease,transform .45s cubic-bezier(.2,.9,.3,1.35)}
+.fx-cascata.aberto .fx-cascata-itens button{opacity:1;transform:none;pointer-events:auto}
+.fx-cascata.aberto .fx-cascata-itens button:nth-child(2){transition-delay:.07s}
+.fx-cascata.aberto .fx-cascata-itens button:nth-child(3){transition-delay:.14s}
+.fx-cascata.aberto .fx-cascata-itens button:nth-child(4){transition-delay:.21s}
+.fx-genio2{position:relative}
+.fx-genio2-foto{width:100%;border-radius:16px;display:block;transform-origin:50% 100%;
+  transition:transform .7s cubic-bezier(.5,0,.8,.4),opacity .7s}
+.fx-genio2.guardado .fx-genio2-foto{transform:scale(.06,.5) translateY(46%);opacity:0;border-radius:50%}
+.fx-genio2-btn{margin-top:12px;min-height:44px;padding:0 22px;border:0;border-radius:999px;
+  background:var(--fx-cor,#17a34a);color:#fff;font-weight:700;cursor:pointer}
+.fx-icone{display:grid;place-items:center;gap:14px;padding:30px 0;background:#ec4899;border-radius:18px}
+.fx-icone-btn{width:84px;height:84px;border:0;border-radius:24px;background:transparent;color:#fff;
+  font-size:52px;cursor:pointer}
+.fx-icone-btn span{display:inline-block;transition:filter .15s,transform .3s}
+.fx-icone-btn.trocando span{filter:blur(7px);transform:scale(.8) rotate(24deg)}
+.fx-odo{display:grid;place-items:center;gap:6px;padding:24px;background:#d9f5e3;border-radius:18px}
+.fx-odo-num{font-size:74px;font-weight:900;line-height:1;display:flex;overflow:hidden}
+.fx-odo-num.rolando span{animation:fx-odo-rola .38s ease both}
+@keyframes fx-odo-rola{from{transform:translateY(55%);filter:blur(5px);opacity:.4}to{transform:none;filter:none;opacity:1}}
+.fx-odo input{width:80%;min-height:44px}
+.fx-lupa{display:grid;place-items:center;gap:14px;padding:40px 0;background:#1d4ed8;border-radius:18px}
+.fx-lupa-caixa{display:flex;align-items:center;background:rgba(255,255,255,.16);border-radius:999px;overflow:hidden;
+  transition:width .5s cubic-bezier(.2,.9,.3,1.2);width:56px}
+.fx-lupa.aberto .fx-lupa-caixa{width:min(86%,420px)}
+.fx-lupa-btn{width:56px;height:56px;border:0;background:transparent;font-size:24px;cursor:pointer;flex:none}
+.fx-lupa-caixa input{border:0;background:transparent;color:#fff;font-size:17px;outline:0;width:100%;min-width:0}
+.fx-lupa-caixa input::placeholder{color:rgba(255,255,255,.75)}
+.fx-check{display:grid;place-items:center;gap:14px;padding:30px 0}
+.fx-check-btn{display:flex;align-items:center;gap:14px;min-height:64px;padding:8px 26px 8px 12px;border:0;
+  border-radius:999px;background:#fff7ed;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.1)}
+.fx-check-btn svg{width:48px;height:48px;fill:none;stroke:#f97316;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.fx-check-btn circle{stroke-dasharray:145;stroke-dashoffset:145}
+.fx-check-btn path{stroke-dasharray:40;stroke-dashoffset:40}
+.fx-check-btn.girando svg{animation:fx-check-gira .8s linear infinite}
+.fx-check-btn.girando circle{stroke-dashoffset:40}
+.fx-check-btn.feito circle{stroke-dashoffset:0;transition:stroke-dashoffset .5s ease}
+.fx-check-btn.feito path{stroke-dashoffset:0;transition:stroke-dashoffset .45s .35s ease}
+@keyframes fx-check-gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  .fx-borda-on .fx-borda-luz,.fx-morph-btn span,.fx-odo-num.rolando span,.fx-check-btn.girando svg{animation:none}
+  .fx-genio2-foto,.fx-cascata-itens button,.fx-lupa-caixa{transition-duration:.01s}
+}

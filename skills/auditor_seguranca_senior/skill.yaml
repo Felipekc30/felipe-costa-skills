@@ -1,0 +1,5 @@
+name: "seu-auditor_senior"
+title: "CYBER HUNTER — SENIOR EDITION: Investigação Passiva e Auditoria de Segurança Autorizada"
+description: "Plataforma profissional de investigação digital e auditoria de segurança: inteligência passiva de domínios (DNS, TLS, fingerprint), auditoria autorizada de painéis admin/web/API com trava de autorização em código, investigação de fraude contra consumidores (fatos x suspeitas, score heurístico), forense com SHA-256 e cadeia de custódia, dashboard local com RBAC, relatórios PDF/JSON e laboratório vulnerável isolado. Nunca coleta, testa ou usa credenciais de terceiros; exposição de painel é registrada para notificação ao responsável."
+category: "Work and knowledge"
+include_in_prompt: true

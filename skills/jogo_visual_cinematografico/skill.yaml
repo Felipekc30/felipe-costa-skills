@@ -1,0 +1,5 @@
+name: "jogo_visual_cinematografico"
+title: "TOKEN VISUAL CINEMATOGRÁFICO — Atualização visual em 10 camadas"
+description: "Evoluir o visual do Seu Jogo camada por camada (ruído procedural, normal map, roughness, céu/ambiente, bloom, reflexo planar, partículas, luz volumétrica, velocidade, color grading) no site Three.js /jogo e no pacote TikTok canvas, com backup, custo medido, qualidade automática para celular fraco, testes completos e capturas antes/depois. Chamar com 'atualização visual Seu Jogo camada X'. Não mexer em RPCs/economia/pagamentos; site principal só com ordem do usuário."
+category: "Work and knowledge"
+include_in_prompt: true

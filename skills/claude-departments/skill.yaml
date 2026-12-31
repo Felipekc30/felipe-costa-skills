@@ -1,0 +1,5 @@
+name: "claude-departments"
+title: "Departamentos Claude"
+description: "Catálogo verificado dos 7 departamentos do carrossel um criador de conteúdo, com 42 repositórios do GitHub, status de verificação, correção de nomes errados e quando usar cada um no projeto."
+category: "Work and knowledge"
+include_in_prompt: false

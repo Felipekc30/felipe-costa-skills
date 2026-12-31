@@ -1,0 +1,5 @@
+name: narrated_short_video_production
+title: Narrated Short Video Production
+description: Produce and publish narrated vertical short video episodes that match any reference format the user named and pass final audio, caption and frame checks, queueing around shared generation limits, approval routes, multi channel destinations, platform posting limits, confirmed batch lists and time bound posting cadences.
+category: Creation
+include_in_prompt: true

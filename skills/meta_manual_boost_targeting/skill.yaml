@@ -1,0 +1,8 @@
+name: meta_manual_boost_targeting
+title: Meta Manual Boost Targeting
+description: Prepare and audit a Meta post the user boosts by hand with a specific validated audience when a Facebook or Instagram boost happens in the app instead of through a connected ad account, so the final tap and what actually ran match the approved plan.
+category: Business
+include_in_prompt: false
+amends:
+  skill: advertising_campaigns
+  reviewed_revision: 12b1e7e41cc3ce16e11bb2e87b515bd8e6c0339235fa894b12de2e5fbbcc7b9a

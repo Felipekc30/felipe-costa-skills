@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYBER HUNTER — SENIOR EDITION</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121922;--panel2:#182231;--line:#243144;--text:#e6edf3;
+--muted:#8b9bb0;--accent:#2dd4bf;--accent2:#38bdf8;--danger:#f87171;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;
+background:radial-gradient(1000px 500px at 80% -10%,#12303a,transparent),var(--bg);color:var(--text)}
+a{color:var(--accent2)}button{cursor:pointer;border:0;border-radius:8px;padding:9px 14px;
+background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04202b;font-weight:700}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+input,select,textarea{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);
+background:#0d141d;color:var(--text);margin:4px 0 10px}
+label{font-size:13px;color:var(--muted)}
+.layout{display:flex;min-height:100vh}
+aside{width:230px;border-right:1px solid var(--line);padding:20px 14px;background:rgba(10,15,22,.7)}
+.logo{font-weight:900;letter-spacing:.08em;font-size:18px}
+.logo span{color:var(--accent)}
+.sub{color:var(--muted);font-size:12px;margin:4px 0 22px}
+nav button{display:block;width:100%;text-align:left;background:transparent;color:var(--muted);
+padding:10px 12px;border-radius:8px;font-weight:600}
+nav button.active{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+main{flex:1;padding:26px;max-width:1200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.card h3{margin:0 0 10px}.big{font-size:32px;font-weight:900}
+.muted{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800}
+.Crítico{background:#450a0a;color:#fca5a5}.Alto{background:#431407;color:#fdba74}
+.Médio{background:#422006;color:#fcd34d}.Baixo{background:#052e16;color:#86efac}
+.Informativo{background:#172554;color:#93c5fd}
+.hidden{display:none}.err{color:var(--danger);white-space:pre-wrap}.ok{color:var(--accent)}
+pre{background:#0d141d;border:1px solid var(--line);border-radius:10px;padding:12px;
+overflow:auto;font-size:12px;max-height:420px}
+.authwrap{max-width:420px;margin:9vh auto;padding:28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.layout{flex-direction:column}aside{width:auto}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="auth" class="card authwrap hidden">
+  <div class="logo">CYBER <span>HUNTER</span></div>
+  <p class="sub">SENIOR EDITION — investigação passiva e auditoria autorizada</p>
+  <h3 id="authTitle">Entrar</h3>
+  <p class="muted" id="authHint"></p>
+  <label>Usuário</label><input id="authUser" autocomplete="username">
+  <label>Senha (mín. 10 caracteres no setup)</label>
+  <input id="authPass" type="password" autocomplete="current-password">
+  <button id="authBtn" style="width:100%">Continuar</button>
+  <p class="err" id="authErr"></p>
+</div>
+
+<div id="app" class="layout hidden">
+<aside>
+  <div class="logo">CYBER <span>HUNTER</span></div>
+  <p class="sub">SENIOR EDITION</p>
+  <nav id="nav"></nav>
+  <p class="muted" id="who"></p>
+  <button class="ghost" onclick="logout()">Sair</button>
+</aside>
+<main>
+  <section data-view="painel">
+    <h2>Painel principal</h2>
+    <div class="grid" id="stats"></div>
+    <div class="card"><h3>Vulnerabilidades por gravidade</h3><div id="sev"></div></div>
+    <div class="card"><h3>Ambientes</h3>
+      <p><b>1 — Investigação passiva:</b> somente informação pública, sem autenticação nem sondas invasivas.</p>
+      <p><b>2 — Auditoria autorizada:</b> testes ativos só com autorização registrada e vigente, ou no laboratório local. Fora disso, a plataforma bloqueia e registra a tentativa.</p>
+      <p class="muted">Painel administrativo exposto é apenas registrado (rota/status/evidência) para notificação ao responsável. Nenhuma credencial de terceiro é coletada, testada ou utilizada.</p>
+    </div>
+  </section>
+
+  <section data-view="scan" class="hidden">
+    <h2>Investigar / auditar</h2>
+    <div class="row">
+      <div class="card"><h3>Módulo A — Inteligência passiva</h3>
+        <label>Domínio ou URL pública</label><input id="passiveTarget" placeholder="example.com">
+        <button onclick="scan('passive')">Executar investigação passiva</button></div>
+      <div class="card"><h3>Módulos B/C/D — Auditoria autorizada</h3>
+        <label>URL do laboratório local ou domínio autorizado</label>
+        <input id="activeTarget" placeholder="http://127.0.0.1:8765">
+        <button onclick="scan('active')">Executar auditoria ativa</button>
+        <p class="muted">Sem autorização vigente o servidor bloqueia (403) e grava no registro de atividades.</p></div>
+    </div>
+    <p class="err" id="scanErr"></p><pre id="scanOut" class="hidden"></pre>
+  </section>
+
+  <section data-view="dominios" class="hidden"><h2>Domínios investigados</h2>
+    <div class="card"><table id="domainsTable"></table></div></section>
+
+  <section data-view="auditorias" class="hidden"><h2>Histórico de auditorias e relatórios</h2>
+    <div class="card"><table id="auditsTable"></table></div></section>
+
+  <section data-view="achados" class="hidden"><h2>Vulnerabilidades identificadas</h2>
+    <div class="card"><table id="findingsTable"></table></div></section>
+
+  <section data-view="fraude" class="hidden"><h2>Módulo E — Investigação de fraude</h2>
+    <div class="row">
+      <div class="card"><h3>Novo caso</h3>
+        <label>Título</label><input id="caseTitle">
+        <label>Resumo</label><textarea id="caseSummary"></textarea>
+        <button onclick="createCase()">Criar caso</button></div>
+      <div class="card"><h3>Denúncia / reclamação</h3>
+        <label>ID do caso</label><input id="compCase" type="number">
+        <label>Fonte</label><input id="compSource" placeholder="Reclame Aqui, Procon, relato direto...">
+        <label>Referência/URL</label><input id="compRef">
+        <label>Tipo</label><select id="compKind">
+          <option value="fato">Fato comprovado</option>
+          <option value="suspeita">Suspeita (não comprovada)</option></select>
+        <label>Descrição</label><textarea id="compDesc"></textarea>
+        <button onclick="createComplaint()">Registrar</button></div>
+    </div>
+    <div class="card"><h3>Domínio suspeito + score heurístico</h3>
+      <label>Domínio</label><input id="susDomain">
+      <label>ID do caso (opcional)</label><input id="susCase" type="number">
+      <div id="indicators"></div>
+      <button onclick="createSuspicious()">Calcular score e registrar</button>
+      <pre id="fraudOut" class="hidden"></pre></div>
+    <div class="card"><h3>Casos</h3><table id="casesTable"></table></div>
+    <div class="card"><h3>Domínios suspeitos</h3><table id="susTable"></table></div>
+  </section>
+
+  <section data-view="evidencias" class="hidden"><h2>Módulo F — Evidências forenses</h2>
+    <div class="card"><h3>Registrar evidência (SHA-256 + cadeia de custódia)</h3>
+      <label>Título</label><input id="evTitle">
+      <label>Origem</label><input id="evOrigin" placeholder="URL/fonte da coleta">
+      <label>Conteúdo coletado</label><textarea id="evContent"></textarea>
+      <button onclick="createEvidence()">Registrar com hash</button>
+      <p class="ok" id="evOut"></p></div>
+    <div class="card"><table id="evidenceTable"></table></div>
+  </section>
+
+  <section data-view="autorizacoes" class="hidden"><h2>Gestão de autorizações</h2>
+    <div class="card"><h3>Nova autorização de auditoria ativa (somente admin)</h3>
+      <label>Domínio</label><input id="azDomain" placeholder="cliente-exemplo.com.br">
+      <label>Escopo</label><input id="azScope" placeholder="Aplicação web pública, módulos B/C/D">
+      <label>Responsável que autorizou</label><input id="azResp">
+      <label>Limites</label><input id="azLimits" placeholder="Sem DoS, sem força bruta, horário comercial">
+      <label>Válida até</label><input id="azUntil" type="date">
+      <button onclick="createAuthorization()">Registrar autorização</button>
+      <p class="err" id="azErr"></p></div>
+    <div class="card"><table id="authzTable"></table></div>
+  </section>
+
+  <section data-view="config" class="hidden"><h2>Configurações</h2>
+    <div class="card"><h3>Usuários (somente admin)</h3>
+      <label>Usuário</label><input id="newUser">
+      <label>Senha (mín. 10)</label><input id="newPass" type="password">
+      <label>Papel</label><select id="newRole">
+        <option>auditor</option><option>visualizador</option><option>admin</option></select>
+      <button onclick="createUser()">Criar usuário</button>
+      <p class="err" id="cfgErr"></p>
+      <table id="usersTable"></table></div>
+    <div class="card"><h3>Calculadora CVSS 3.1</h3>
+      <label>Vetor</label><input id="cvssVector" value="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">
+      <button onclick="calcCvss()">Calcular</button> <span id="cvssOut"></span></div>
+    <div class="card"><h3>Registro de atividades (somente admin)</h3>
+      <table id="logTable"></table></div>
+  </section>
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let needsSetup=false, me=null;
+const VIEWS=[['painel','Painel'],['scan','Investigar / auditar'],['dominios','Domínios'],
+['auditorias','Auditorias e relatórios'],['achados','Vulnerabilidades'],['fraude','Fraude'],
+['evidencias','Evidências'],['autorizacoes','Autorizações'],['config','Configurações']];
+const INDICATORS=[['promessa_rentabilidade','Promessa de rentabilidade garantida'],
+['saque_condicionado_deposito','Saque condicionado a depósito'],['sem_cnpj_ou_dados_empresa','Sem CNPJ/dados da empresa'],
+['dominio_recente','Domínio recente'],['sem_canal_oficial','Sem canal oficial'],
+['pressao_tempo','Pressão de tempo'],['reclamacoes_publicas','Reclamações de não pagamento'],
+['copia_marca_conhecida','Imita marca conhecida'],['pagamento_cripto_apenas','Só cripto/Pix pessoa física'],
+['bonus_irreal','Bônus irreal']];
+async function api(path,method='GET',body){
+  const r=await fetch(path,{method,headers:{'Content-Type':'application/json'},
+    body:body?JSON.stringify(body):undefined});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(data.error||('HTTP '+r.status));
+  return data;
+}
+function table(id,headers,rows){
+  $(id).innerHTML='<tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+
+    (rows.length?rows.join(''):'<tr><td colspan="'+headers.length+'" class="muted">Nenhum registro.</td></tr>');
+}
+async function boot(){
+  const s=await api('/api/setup-status'); needsSetup=s.needs_setup;
+  try{ me=await api('/api/me'); showApp(); }
+  catch(e){
+    $('auth').classList.remove('hidden');
+    $('authTitle').textContent=needsSetup?'Primeiro acesso — criar administrador':'Entrar';
+    $('authHint').textContent=needsSetup?'Nenhuma senha padrão existe. Crie o administrador agora.':'';
+    $('authBtn').textContent=needsSetup?'Criar administrador':'Entrar';
+  }
+}
+$('authBtn').onclick=async()=>{
+  try{
+    if(needsSetup) await api('/api/setup','POST',{username:$('authUser').value,password:$('authPass').value});
+    const r=await api('/api/login','POST',{username:$('authUser').value,password:$('authPass').value});
+    me=r.user; showApp();
+  }catch(e){ $('authErr').textContent=e.message; }
+};
+async function logout(){ await api('/api/logout','POST',{}); location.reload(); }
+function showApp(){
+  $('auth').classList.add('hidden'); $('app').classList.remove('hidden');
+  $('who').textContent=me.username+' · '+me.role;
+  $('nav').innerHTML=VIEWS.map(([v,l],i)=>
+    `<button class="${i?'':'active'}" onclick="show('${v}',this)">${l}</button>`).join('');
+  $('indicators').innerHTML=INDICATORS.map(([k,l])=>
+    `<label style="display:block"><input type="checkbox" value="${k}" style="width:auto"> ${l}</label>`).join('');
+  refresh();
+}
+function show(view,btn){
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.dataset.view!==view));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); refresh();
+}
+async function refresh(){
+  try{
+    const st=await api('/api/stats');
+    $('stats').innerHTML=[['Domínios investigados',st.domains],['Auditorias',st.audits],
+      ['Vulnerabilidades',st.findings],['Evidências',st.evidence],['Casos de fraude',st.cases],
+      ['Autorizações ativas',st.authorizations]]
+      .map(([l,v])=>`<div class="card"><div class="big">${v}</div><div class="muted">${l}</div></div>`).join('');
+    $('sev').innerHTML=Object.entries(st.findings_by_severity).map(([k,v])=>
+      `<span class="badge ${k}">${k}: ${v}</span>`).join(' ')||'<span class="muted">Nenhum achado ainda.</span>';
+    const [domains,audits,findings,evidence,authz,cases,sus,users]=await Promise.all(
+      ['domains','audits','findings','evidence','authorizations','cases','suspicious-domains','users']
+      .map(p=>api('/api/'+p).catch(()=>[])));
+    table('domainsTable',['Domínio','Primeira vez','Última vez'],
+      domains.map(d=>`<tr><td>${esc(d.domain)}</td><td>${esc(d.first_seen)}</td><td>${esc(d.last_seen)}</td></tr>`));
+    table('auditsTable',['#','Alvo','Modo','Status','Resumo','Relatório'],
+      audits.map(a=>`<tr><td>${a.id}</td><td>${esc(a.target)}</td><td>${esc(a.mode)}</td><td>${esc(a.status)}</td>
+        <td>${esc(a.summary)}</td><td><a href="/api/reports/${a.id}.pdf">PDF</a> · <a href="/api/reports/${a.id}.json">JSON</a></td></tr>`));
+    table('findingsTable',['Gravidade','Módulo','Título','CVSS','Local'],
+      findings.map(f=>`<tr><td><span class="badge ${esc(f.severity)}">${esc(f.severity)}</span></td>
+        <td>${esc(f.module)}</td><td>${esc(f.title)}</td><td>${f.cvss_score??''}</td><td>${esc(f.location)}</td></tr>`));
+    table('evidenceTable',['#','Título','Origem','SHA-256','Coleta (UTC)'],
+      evidence.map(e=>`<tr><td>${e.id}</td><td>${esc(e.title)}</td><td>${esc(e.origin)}</td>
+        <td style="word-break:break-all">${esc(e.sha256)}</td><td>${esc(e.collected_at)}</td></tr>`));
+    table('authzTable',['Domínio','Escopo','Responsável','Limites','Válida até'],
+      authz.map(a=>`<tr><td>${esc(a.domain)}</td><td>${esc(a.scope)}</td><td>${esc(a.responsible)}</td>
+        <td>${esc(a.limits)}</td><td>${esc(a.valid_until)}</td></tr>`));
+    table('casesTable',['#','Título','Status','Resumo','Dossiê'],
+      cases.map(c=>`<tr><td>${c.id}</td><td>${esc(c.title)}</td><td>${esc(c.status)}</td><td>${esc(c.summary)}</td>
+        <td><a href="/api/cases/${c.id}/dossier.pdf">PDF</a> · <a href="/api/cases/${c.id}/dossier.json">JSON</a></td></tr>`));
+    table('susTable',['Domínio','Score','Indicadores'],
+      sus.map(d=>`<tr><td>${esc(d.domain)}</td><td>${d.fraud_score}/100</td><td>${esc(d.indicators)}</td></tr>`));
+    table('usersTable',['Usuário','Papel','Criado em'],
+      users.map(u=>`<tr><td>${esc(u.username)}</td><td>${esc(u.role)}</td><td>${esc(u.created_at)}</td></tr>`));
+    const log=await api('/api/audit-log').catch(()=>[]);
+    table('logTable',['Quando (UTC)','Ator','Ação','Detalhe'],
+      log.map(l=>`<tr><td>${esc(l.created_at)}</td><td>${esc(l.actor)}</td><td>${esc(l.action)}</td><td>${esc(l.detail)}</td></tr>`));
+  }catch(e){ console.error(e); }
+}
+async function scan(kind){
+  $('scanErr').textContent=''; $('scanOut').classList.remove('hidden');
+  $('scanOut').textContent='Executando...';
+  try{
+    const target=kind==='passive'?$('passiveTarget').value:$('activeTarget').value;
+    const r=await api('/api/scans/'+kind,'POST',{target});
+    $('scanOut').textContent=r.summary+'\n\n'+JSON.stringify(r.findings||r.result,null,2);
+  }catch(e){ $('scanErr').textContent=e.message; $('scanOut').classList.add('hidden'); }
+  refresh();
+}
+async function createAuthorization(){
+  try{ await api('/api/authorizations','POST',{domain:$('azDomain').value,scope:$('azScope').value,
+    responsible:$('azResp').value,limits:$('azLimits').value,valid_until:$('azUntil').value});
+    $('azErr').textContent=''; refresh();
+  }catch(e){ $('azErr').textContent=e.message; }
+}
+async function createCase(){
+  await api('/api/cases','POST',{title:$('caseTitle').value,summary:$('caseSummary').value}); refresh();
+}
+async function createComplaint(){
+  await api('/api/complaints','POST',{case_id:+$('compCase').value||null,source:$('compSource').value,
+    reference:$('compRef').value,kind:$('compKind').value,description:$('compDesc').value}); refresh();
+}
+async function createSuspicious(){
+  const indicators=[...document.querySelectorAll('#indicators input:checked')].map(i=>i.value);
+  const r=await api('/api/suspicious-domains','POST',{domain:$('susDomain').value,
+    case_id:+$('susCase').value||null,indicators});
+  $('fraudOut').classList.remove('hidden');
+  $('fraudOut').textContent=JSON.stringify(r,null,2); refresh();
+}
+async function createEvidence(){
+  const r=await api('/api/evidence','POST',{title:$('evTitle').value,origin:$('evOrigin').value,
+    content_text:$('evContent').value});
+  $('evOut').textContent='Evidência #'+r.id+' registrada. SHA-256: '+r.sha256; refresh();
+}
+async function createUser(){
+  try{ await api('/api/users','POST',{username:$('newUser').value,password:$('newPass').value,
+    role:$('newRole').value}); $('cfgErr').textContent=''; refresh();
+  }catch(e){ $('cfgErr').textContent=e.message; }
+}
+async function calcCvss(){
+  const r=await api('/api/cvss','POST',{vector:$('cvssVector').value});
+  $('cvssOut').innerHTML=`<span class="badge ${r.severity}">${r.score} — ${r.severity}</span>`;
+}
+boot();
+</script>
+</body>
+</html>

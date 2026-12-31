@@ -1,0 +1,5 @@
+name: "muse_3d_motion_engineering"
+title: "MUSE 3D MOTION WEB ENGINEERING — Sites cinematográficos, interativos e 3D"
+description: "Especialidade em sites premium com animação avançada, experiências 3D e interfaces cinematográficas: Three.js/WebGL, GSAP ScrollTrigger (scrub/pin/parallax), Lenis, produtos 3D flutuantes reagindo a scroll e mouse, câmera animada, partículas, iluminação cinematográfica — sempre com performance em celular fraco, fallback sem WebGL e conversão intacta. Laboratório com 3 experiências (suplementos, açaí, tecnologia) em ~/workspace/<seu-projeto>/ Ligada à engineering_master_ai e às skills web_builder_*."
+category: "Work and knowledge"
+include_in_prompt: true
